@@ -685,6 +685,22 @@ function M.iconOnText(name, size, face, lowercase)
     return M.alignOnText(M.icon(name, size), face, lowercase)
 end
 
+-- A menu row's icon, sized and spaced as on the card headers (cardHeader
+-- below), filling a `slot_w` wide slot that ends right before the text.
+function M.menuIcon(name, face, slot_w)
+    local probe = TextWidget:new{ text = "A", face = face }
+    local text_h = probe:getSize().h
+    probe:free()
+    local gap = Size.padding.default
+    local icon_sz = math.min(math.floor(text_h * 0.7), slot_w - gap)
+    return HorizontalGroup:new{
+        align = "center",
+        HorizontalSpan:new{ width = slot_w - icon_sz - gap },
+        M.iconOnText(name, icon_sz, face),
+        HorizontalSpan:new{ width = gap },
+    }
+end
+
 -- An icon next to text in `face`. An icon, not the text glyph: the glyph sits
 -- low in its line box and would not line up with the text.
 local function textIcon(name, face, scale, lowercase)

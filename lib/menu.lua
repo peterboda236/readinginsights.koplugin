@@ -40,23 +40,23 @@ function M.build(self, deps)
     -- time the menu opens (sub_item_table_func at the bottom), so a change
     -- shows up right away. The three book entries also need an open book.
     local popup_entries = {
-        { key = "insights",      label = Locale.insightsTitle(),
+        { key = "insights",      icon = "chart",             label = Locale.insightsTitle(),
           open = function() self:onShowReadingInsightsPopup() end },
-        { key = "streak",        label = _("Reading calendar"),
+        { key = "streak",        icon = "calendar",          label = _("Reading calendar"),
           open = function() self:onShowReadingStreakPopup() end },
-        { key = "shelf",         label = _("Reading shelf"),
+        { key = "shelf",         icon = "shelf",             label = _("Reading shelf"),
           open = function() self:onShowReadingShelfPopup() end },
-        { key = "heatmap",       label = _("Reading habits"),
+        { key = "heatmap",       icon = "habits",            label = _("Reading habits"),
           open = function() self:onShowReadingHeatmapPopup() end },
-        { key = "records",       label = _("Records"),
+        { key = "records",       icon = "medal",             label = _("Records"),
           open = function() self:onShowReadingRecordsPopup() end },
-        { key = "achievements",  label = _("Achievements"),
+        { key = "achievements",  icon = "trophy",            label = _("Achievements"),
           open = function() self:onShowReadingAchievements() end },
-        { key = "book_progress", label = _("Book progress"), book = true,
+        { key = "book_progress", icon = "book_ribbon",       label = _("Book progress"), book = true,
           open = function() self:onShowReadingStatsPopup() end },
-        { key = "book_info",     label = _("Book info"), book = true,
+        { key = "book_info",     icon = "info",              label = _("Book info"), book = true,
           open = function() self:onShowBookInfoPopup() end },
-        { key = "book_calendar", label = _("Book progress calendar"), book = true,
+        { key = "book_calendar", icon = "calendar_progress", label = _("Book progress calendar"), book = true,
           open = function() self:onShowBookCalendarPopup() end },
     }
 
@@ -74,6 +74,7 @@ function M.build(self, deps)
                 end
                 table.insert(items, {
                     text = e.label,
+                    readinginsights_icon = e.icon,
                     keep_menu_open = false,
                     callback = e.open,
                 })
@@ -351,7 +352,17 @@ function M.build(self, deps)
 
     -- "Menu items": tick the popups that should be listed under Tools >
     -- Reading insights (all of them by default).
-    local menu_items_sub_item_table = {}
+    local menu_items_sub_item_table = {
+        {
+            text = _("Show menu icons"),
+            keep_menu_open = true,
+            separator = true,
+            checked_func = function() return deps.ViewSettings.Opt.readMenuIcons() end,
+            callback = function()
+                deps.ViewSettings.Opt.saveMenuIcons(not deps.ViewSettings.Opt.readMenuIcons())
+            end,
+        },
+    }
     for _idx, e in ipairs(popup_entries) do
         table.insert(menu_items_sub_item_table, {
             text = e.label,

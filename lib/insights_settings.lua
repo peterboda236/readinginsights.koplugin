@@ -1267,6 +1267,14 @@ function M.Opt.saveMenuItem(name, value)
     M.saveBoolSetting("reading_insights_menu_item_" .. name, value and true or false)
 end
 
+function M.Opt.readMenuIcons()
+    return M.readBoolSetting("reading_insights_menu_icons", true)
+end
+
+function M.Opt.saveMenuIcons(value)
+    M.saveBoolSetting("reading_insights_menu_icons", value and true or false)
+end
+
 function M.Opt.readAchievementRefresh()
     local v = Prefs.read(M.Opt.ACH_REFRESH_KEY, nil)
     if v == M.Opt.ACH_REFRESH_EVERY then return M.Opt.ACH_REFRESH_EVERY end

@@ -958,6 +958,9 @@ msgstr "Показати календар читання"
 msgid "Menu items"
 msgstr "Пункти меню"
 
+msgid "Show menu icons"
+msgstr "Показувати значки меню"
+
 msgid "Tick the popups that should be listed under Tools > Reading insights. The book popups only appear while a book is open."
 msgstr "Позначте вікна, які мають відображатися в меню Інструменти > Reading insights. Вікна книги з’являються лише коли відкрито книгу."
 

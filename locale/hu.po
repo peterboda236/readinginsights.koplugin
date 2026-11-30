@@ -938,6 +938,9 @@ msgstr "Olvasási naptár megjelenítése"
 msgid "Menu items"
 msgstr "Menüelemek"
 
+msgid "Show menu icons"
+msgstr "Menüikonok megjelenítése"
+
 msgid "Tick the popups that should be listed under Tools > Reading insights. The book popups only appear while a book is open."
 msgstr "Pipáld be, mely ablakok jelenjenek meg az Eszközök > Reading insights menüben. A könyves ablakok csak megnyitott könyvnél jelennek meg."
 
