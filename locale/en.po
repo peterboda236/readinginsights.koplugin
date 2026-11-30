@@ -917,6 +917,9 @@ msgstr "Show Reading calendar"
 msgid "Menu items"
 msgstr "Menu items"
 
+msgid "Show menu icons"
+msgstr "Show menu icons"
+
 msgid "Tick the popups that should be listed under Tools > Reading insights. The book popups only appear while a book is open."
 msgstr "Tick the popups that should be listed under Tools > Reading insights. The book popups only appear while a book is open."
 

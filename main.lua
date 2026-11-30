@@ -674,6 +674,38 @@ local function patchScreensaverMenuBuilder()
     end
 end
 
+-- KOReader's menu rows have no icon field, but every row keeps an empty
+-- checkmark slot on the left. Rows carrying readinginsights_icon (our popup
+-- entries, lib/menu.lua) get that icon drawn in the slot instead.
+-- TouchMenuItem is local to touchmenu.lua, so the rows are patched right
+-- after TouchMenu:updateItems() builds them.
+local function patchMenuIcons()
+    if _G._readinginsights_menu_icons_patched then return end
+    _G._readinginsights_menu_icons_patched = true
+
+    local TouchMenu = require("ui/widget/touchmenu")
+    local orig_updateItems = TouchMenu.updateItems
+    TouchMenu.updateItems = function(menu, ...)
+        local result = orig_updateItems(menu, ...)
+        if not ViewSettings.Opt.readMenuIcons() then return result end
+        for _idx, row in ipairs(menu.item_group or {}) do
+            local name = type(row) == "table" and row.item and row.item.readinginsights_icon
+            -- item_frame > HorizontalGroup > CenterContainer > checkmark
+            local slot = name and row.item_frame and row.item_frame[1] and row.item_frame[1][1]
+            if slot and slot[1] and slot.dimen then
+                local ok, icon = pcall(UI.menuIcon, name, row.face, slot.dimen.w)
+                if ok and icon then
+                    slot[1]:free()
+                    slot[1] = icon
+                else
+                    logger.warn("ReadingInsights: menu icon failed:", name, icon)
+                end
+            end
+        end
+        return result
+    end
+end
+
 function ReadingInsights:init()
     -- One-time migration: remove the flat-layout files (colors.lua,
     -- stats_view.lua, l10n/, ...) left behind on disk when an in-app update
@@ -698,6 +730,8 @@ function ReadingInsights:init()
     -- patchScreensaverMenuBuilder() above). Also safe to call from both
     -- instantiations - no-op after the first call.
     patchScreensaverMenuBuilder()
+
+    patchMenuIcons()
 
     self.ui.menu:registerToMainMenu(self)
     self:onDispatcherRegisterActions()

@@ -923,6 +923,9 @@ msgstr "Lesekalender anzeigen"
 msgid "Menu items"
 msgstr "Menüeinträge"
 
+msgid "Show menu icons"
+msgstr "Menüsymbole anzeigen"
+
 msgid "Tick the popups that should be listed under Tools > Reading insights. The book popups only appear while a book is open."
 msgstr "Wähle die Popups aus, die unter Werkzeuge > Reading insights aufgelistet werden. Die Buch-Popups erscheinen nur, solange ein Buch geöffnet ist."
 

@@ -76,7 +76,7 @@ check("format 7.3", V.formatAvgPages(7.3), "7.3")
 
 -- Week --------------------------------------------------------------------
 local lw, daily, has = V.weekData(false, nil, nil, nil)
-check("rolling week, no data -> hidden", has, false)
+check("rolling week, no data -> still shown", has, true)
 check("...with zero averages", lw.avg_seconds, 0)
 lw, daily, has = V.weekData(true, nil, nil, nil)
 check("calendar week is always shown", has, true)

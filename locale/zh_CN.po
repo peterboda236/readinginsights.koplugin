@@ -685,6 +685,9 @@ msgstr "查看阅读日历"
 msgid "Menu items"
 msgstr "菜单项"
 
+msgid "Show menu icons"
+msgstr "显示菜单图标"
+
 msgid "Tick the popups that should be listed under Tools > Reading insights. The book popups only appear while a book is open."
 msgstr "勾选要在“工具 > Reading insights”下列出的弹窗。与图书相关的弹窗仅在打开图书时显示。"
 
