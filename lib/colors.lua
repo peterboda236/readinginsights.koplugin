@@ -571,6 +571,7 @@ local function showColorWheel(key, touchmenu_instance, on_change)
         value      = v,
         cancel_text       = _("Cancel"),
         ok_text           = _("Apply"),
+        set_text          = _("Set"),
         brightness_format = _("Brightness: %d%%"),
         callback = function(hex)
             M.setHex(key, hex)
