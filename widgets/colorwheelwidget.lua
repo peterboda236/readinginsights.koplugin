@@ -199,7 +199,12 @@ function ColorWheel:_renderToBuffer(x, y)
             if s >= 0 then
                 local r, g, b = hsvToRgb(hue_t[idx], s, v)
                 if nm then r, g, b = 255 - r, 255 - g, 255 - b end
-                buf:setPixel(dr + 1 + px, dr + 1 + py,
+                -- Buffer coordinates are 0..side-1 (side = 2*dr + 1), so the
+                -- centre pixel is at (dr, dr). The old "dr + 1 + px" shifted
+                -- everything by one and wrote one column/row past the end of
+                -- the buffer: setPixel does no bounds check, which corrupts
+                -- the heap and can SIGSEGV on Android (guard page hit).
+                buf:setPixel(dr + px, dr + py,
                     Blitbuffer.ColorRGB32(r, g, b, 0xFF))
             end
         end
@@ -626,7 +631,8 @@ function ColorWheelWidget:onShow()
     -- content's ghosting on e-ink, especially right after another widget
     -- just closed in the same tick. One flash on open is a fair trade for
     -- a clean background.
-    UIManager:setDirty(self, "full")
+    -- 4th argument: dither (upstream "add dithering refresh on show").
+    UIManager:setDirty(self, "full", nil, true)
     return true
 end
 
